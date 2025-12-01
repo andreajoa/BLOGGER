@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Gerador de Ícones PWA - Blog Writer ULTRA</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 1200px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #6B46C1, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            font-size: 2.5em;
+        }
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+        .instructions {
+            background: linear-gradient(135deg, #F3E8FF, #E9D5FF);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 5px solid #6B46C1;
+        }
+        .instructions h3 {
+            color: #6B46C1;
+            margin-bottom: 1rem;
+            font-size: 1.2em;
+        }
+        .instructions ol {
+            margin-left: 2rem;
+            line-height: 2;
+            font-size: 1em;
+        }
+        .instructions li {
+            margin-bottom: 0.5rem;
+            color: #444;
+        }
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        button {
+            padding: 1rem;
+            background: linear-gradient(135deg, #6B46C1, #EC4899);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover { 
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 70, 193, 0.3);
+        }
+        button:active { transform: translateY(0); }
+        
+        .section {
+            margin-bottom: 3rem;
+        }
+        
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .preview-item {
+            text-align: center;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 15px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        .preview-item:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        .preview-item canvas {
+            border-radius: 15%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+        .preview-item .name {
+            display: block;
+            margin: 0.5rem 0;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #333;
+            word-break: break-word;
+        }
+        .preview-item .size {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.8em;
+            color: #999;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-direction: column;
+        }
+        .action-buttons button {
+            font-size: 0.85em;
+            padding: 0.6rem;
+            background: #667eea;
+            margin: 0;
+        }
+        .action-buttons button:hover {
+            background: #764ba2;
+        }
+        .download-all-btn {
+            background: linear-gradient(135deg, #10B981, #059669);
+            padding: 1.2rem;
+            font-size: 1.1em;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        .download-all-btn:hover {
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .favicon-section {
+            background: #FFFBEB;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #FCD34D;
+            margin-bottom: 2rem;
+        }
+        .favicon-section h3 {
+            color: #B45309;
+            margin-bottom: 1rem;
+        }
+        
+        .note {
+            background: #EFF6FF;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #0284C7;
+            margin-top: 1rem;
+            color: #0C4A6E;
+            font-size: 0.95em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .preview-grid {
+                grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝✨ Gerador de Ícones - Blog Writer ULTRA</h1>
+        
+        <div class="instructions">
+            <h3>📋 Como Usar:</h3>
+            <ol>
+                <li>Clique em cada seção para gerar os ícones</li>
+                <li>Baixe individual ou clique em "Baixar TODOS" no final</li>
+                <li>Os arquivos serão salvos automaticamente com os nomes corretos</li>
+                <li>Faça upload na pasta raiz do seu projeto ou servidor</li>
+                <li>Configure o manifest.json com os caminhos corretos</li>
+                <li>Atualize o favicon no seu index.html</li>
+            </ol>
+        </div>
+
+        <!-- FAVICON SECTION -->
+        <div class="section">
+            <h2>🔗 Favicon (Ícone da Aba do Navegador)</h2>
+            <div class="favicon-section">
+                <h3>Tipos de Favicon Necessários:</h3>
+                <p style="margin-bottom: 1rem; color: #78350F;">O favicon é o pequeno ícone que aparece na aba do seu navegador. Você precisará de várias resoluções para diferentes dispositivos e navegadores.</p>
+            </div>
+            <button onclick="generateSection('favicon')">⬇️ Gerar Favicons</button>
+            <div class="preview-grid" id="faviconGrid"></div>
+        </div>
+
+        <!-- PWA ICONS SECTION -->
+        <div class="section">
+            <h2>📱 Ícones PWA (App Mobile)</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Ícones para quando o usuário instala sua aplicação como PWA (Progressive Web App) no celular ou desktop.</p>
+            <button onclick="generateSection('pwa')">⬇️ Gerar Ícones PWA</button>
+            <div class="preview-grid" id="pwaGrid"></div>
+        </div>
+
+        <!-- APPLE ICONS SECTION -->
+        <div class="section">
+            <h2>🍎 Ícones Apple (iOS/Mac)</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Ícones específicos para dispositivos Apple quando adicionado à Home Screen ou usado em Mac.</p>
+            <button onclick="generateSection('apple')">⬇️ Gerar Ícones Apple</button>
+            <div class="preview-grid" id="appleGrid"></div>
+        </div>
+
+        <!-- SOCIAL MEDIA SECTION -->
+        <div class="section">
+            <h2>📊 Imagens para Redes Sociais</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Imagens otimizadas para compartilhar em redes sociais com as dimensões ideais de cada plataforma.</p>
+            <button onclick="generateSection('social')">⬇️ Gerar Imagens Sociais</button>
+            <div class="preview-grid" id="socialGrid"></div>
+        </div>
+
+        <!-- ADDITIONAL ASSETS SECTION -->
+        <div class="section">
+            <h2>🎯 Ativos Adicionais</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Ícones adicionais para diferentes contextos e resoluções.</p>
+            <button onclick="generateSection('additional')">⬇️ Gerar Ativos Adicionais</button>
+            <div class="preview-grid" id="additionalGrid"></div>
+        </div>
+
+        <div class="note">
+            💡 <strong>Dica:</strong> Você também pode clicar com botão direito em cada ícone e escolher "Salvar imagem como..." para fazer download individual.
+        </div>
+
+        <button class="download-all-btn" onclick="downloadAllIcons()">⬇️📦 Baixar TODOS os Ícones (ZIP)</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script>
+        // Cores do Blog Writer ULTRA
+        const COLORS = {
+            primary: '#6B46C1',
+            secondary: '#EC4899',
+            accent: '#667eea',
+            dark: '#1F2937',
+            light: '#FFFFFF'
+        };
+
+        const iconSets = {
+            favicon: [
+                { name: 'favicon.ico', size: 16 },
+                { name: 'favicon-16x16.png', size: 16 },
+                { name: 'favicon-32x32.png', size: 32 },
+                { name: 'favicon-48x48.png', size: 48 },
+                { name: 'apple-touch-icon.png', size: 180 }
+            ],
+            pwa: [
+                { name: 'icon-72x72.png', size: 72 },
+                { name: 'icon-96x96.png', size: 96 },
+                { name: 'icon-128x128.png', size: 128 },
+                { name: 'icon-144x144.png', size: 144 },
+                { name: 'icon-152x152.png', size: 152 },
+                { name: 'icon-192x192.png', size: 192 },
+                { name: 'icon-384x384.png', size: 384 },
+                { name: 'icon-512x512.png', size: 512 }
+            ],
+            apple: [
+                { name: 'apple-icon-120x120.png', size: 120 },
+                { name: 'apple-icon-152x152.png', size: 152 },
+                { name: 'apple-icon-167x167.png', size: 167 },
+                { name: 'apple-icon-180x180.png', size: 180 }
+            ],
+            social: [
+                { name: 'og-image-facebook.png', size: 1200, ratio: '1200x630' },
+                { name: 'og-image-twitter.png', size: 1024, ratio: '1024x512' },
+                { name: 'og-image-linkedin.png', size: 1200, ratio: '1200x627' },
+                { name: 'share-image.png', size: 1200, ratio: '1200x630' }
+            ],
+            additional: [
+                { name: 'badge-72x72.png', size: 72 },
+                { name: 'badge-96x96.png', size: 96 },
+                { name: 'badge-128x128.png', size: 128 }
+            ]
+        };
+
+        const canvases = {};
+
+        function drawBlogIcon(canvas, size, style = 'standard') {
+            const ctx = canvas.getContext('2d');
+            canvas.width = size;
+            canvas.height = size;
+
+            // Fundo gradiente
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, COLORS.primary);
+            gradient.addColorStop(1, COLORS.secondary);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+
+            // Rounded corners
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = 0;
+
+            // Desenhar elementos do ícone
+            ctx.fillStyle = COLORS.light;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            if (style === 'standard' || style === 'pwa') {
+                // Caneta/Pena com papel (✍️)
+                const fontSize = size * 0.65;
+                ctx.font = `${fontSize}px Arial, sans-serif`;
+                ctx.fillText('✍️', size / 2, size / 2);
+            } else if (style === 'social') {
+                // Para social media - design mais limpo
+                const fontSize = size * 0.5;
+                ctx.font = `bold ${fontSize}px Arial`;
+                ctx.fillText('Blog', size / 2, size * 0.35);
+                ctx.font = `${fontSize * 0.6}px Arial`;
+                ctx.fillText('Writer', size / 2, size * 0.65);
+            } else if (style === 'badge') {
+                // Badge style
+                const fontSize = size * 0.6;
+                ctx.font = `${fontSize}px Arial`;
+                ctx.fillText('✨', size / 2, size / 2);
+            }
+
+            return canvas;
+        }
+
+        function generateSection(section) {
+            const gridId = section + 'Grid';
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = '';
+            const icons = iconSets[section];
+
+            icons.forEach(icon => {
+                const canvas = document.createElement('canvas');
+                const width = icon.ratio ? parseInt(icon.ratio.split('x')[0]) : icon.size;
+                const height = icon.ratio ? parseInt(icon.ratio.split('x')[1]) : icon.size;
+                
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+
+                // Desenhar fundo gradiente
+                const gradient = ctx.createLinearGradient(0, 0, width, height);
+                gradient.addColorStop(0, COLORS.primary);
+                gradient.addColorStop(1, COLORS.secondary);
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+
+                // Desenhar conteúdo baseado na seção
+                ctx.fillStyle = COLORS.light;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                if (section === 'social') {
+                    ctx.font = `bold ${height * 0.15}px Arial`;
+                    ctx.fillText('Blog Writer', width / 2, height * 0.35);
+                    ctx.font = `${height * 0.08}px Arial`;
+                    ctx.fillText('ULTRA - Content Generator', width / 2, height * 0.55);
+                } else {
+                    const fontSize = Math.min(width, height) * 0.6;
+                    ctx.font = `${fontSize}px Arial`;
+                    ctx.fillText('✍️', width / 2, height / 2);
+                }
+
+                // Criar item no grid
+                const item = document.createElement('div');
+                item.className = 'preview-item';
+                
+                const previewCanvas = document.createElement('canvas');
+                previewCanvas.width = icon.size || 120;
+                previewCanvas.height = icon.size || 120;
+                const previewCtx = previewCanvas.getContext('2d');
+                previewCtx.drawImage(canvas, 0, 0, canvas.width, canvas.height, 0, 0, previewCanvas.width, previewCanvas.height);
+                
+                const name = document.createElement('div');
+                name.className = 'name';
+                name.textContent = icon.name;
+
+                const size = document.createElement('div');
+                size.className = 'size';
+                size.textContent = icon.ratio || `${icon.size}x${icon.size}px`;
+
+                const actionButtons = document.createElement('div');
+                actionButtons.className = 'action-buttons';
+
+                const downloadBtn = document.createElement('button');
+                downloadBtn.textContent = '⬇️ Baixar';
+                downloadBtn.onclick = () => downloadIcon(canvas, icon.name);
+
+                const copyBtn = document.createElement('button');
+                copyBtn.textContent = '📋 Copiar';
+                copyBtn.onclick = () => copyIconToClipboard(canvas, icon.name);
+
+                actionButtons.appendChild(downloadBtn);
+                actionButtons.appendChild(copyBtn);
+
+                item.appendChild(previewCanvas);
+                item.appendChild(name);
+                item.appendChild(size);
+                item.appendChild(actionButtons);
+                grid.appendChild(item);
+
+                canvases[icon.name] = canvas;
+            });
+        }
+
+        function downloadIcon(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function copyIconToClipboard(canvas, filename) {
+            canvas.toBlob(blob => {
+                navigator.clipboard.write([
+                    new ClipboardItem({ 'image/png': blob })
+                ]).then(() => {
+                    alert(`✅ ${filename} copiado para a área de transferência!`);
+                }).catch(() => {
+                    alert('❌ Erro ao copiar. Tente fazer download em vez disso.');
+                });
+            });
+        }
+
+        async function downloadAllIcons() {
+            const zip = new JSZip();
+            let count = 0;
+
+            for (const [name, canvas] of Object.entries(canvases)) {
+                if (canvas) {
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                    zip.file(name, blob);
+                    count++;
+                }
+            }
+
+            if (count === 0) {
+                alert('⚠️ Gere os ícones primeiro clicando nos botões acima!');
+                return;
+            }
+
+            const content = await zip.generateAsync({ type: 'blob' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(content);
+            link.download = 'blog-writer-icons.zip';
+            link.click();
+            alert(`✅ ${count} ícones baixados com sucesso!`);
+        }
+
+        window.onload = () => {
+            console.log('🎨 Gerador de Ícones Blog Writer ULTRA carregado!');
+        };
+    </script>
+</body>
+</html>

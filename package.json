@@ -1,0 +1,28 @@
+{
+  "name": "blogger-app",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "develop": "gatsby develop -p 8001",
+    "build": "gatsby build",
+    "serve": "gatsby serve -p 8001"
+  },
+  "main": "gatsby-config.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.86.0",
+    "gatsby": "^5.15.0",
+    "gatsby-plugin-image": "^3.15.0",
+    "gatsby-plugin-manifest": "^5.15.0",
+    "gatsby-plugin-robots-txt": "^1.8.0",
+    "gatsby-plugin-sharp": "^5.15.0",
+    "gatsby-plugin-sitemap": "^6.15.0",
+    "gatsby-transformer-sharp": "^5.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-helmet": "^6.1.0"
+  }
+}
